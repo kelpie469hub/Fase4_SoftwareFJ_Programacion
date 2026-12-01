@@ -37,7 +37,7 @@ class Cliente(EntidadBase):
 
     @nombre.setter
     def nombre(self, valor):
-        if not valor or not valor.strip():
+        if not isinstance(valor, str) or not valor.strip():
             raise DatoInvalidoError("El nombre del cliente no puede estar vacío.")
         if not valor.replace(" ", "").isalpha():
             raise DatoInvalidoError("El nombre solo debe contener letras.")
@@ -49,7 +49,7 @@ class Cliente(EntidadBase):
 
     @correo.setter
     def correo(self, valor):
-        if not valor or "@" not in valor or "." not in valor:
+        if not isinstance(valor, str) or "@" not in valor or "." not in valor:
             raise DatoInvalidoError(f"El correo '{valor}' no es válido. Debe contener @ y un dominio.")
         self._correo = valor
 
@@ -59,13 +59,12 @@ class Cliente(EntidadBase):
 
     @telefono.setter
     def telefono(self, valor):
-        if not valor or not valor.isdigit() or len(valor) < 7:
+        if not isinstance(valor, str) or not valor.isdigit() or len(valor) < 7:
             raise DatoInvalidoError(f"El teléfono '{valor}' no es válido. Debe tener al menos 7 dígitos numéricos.")
         self._telefono = valor
 
     def obtener_detalles(self):
         return f"Cliente [{self._id_entidad}] - Nombre: {self._nombre}, Correo: {self._correo}, Tel: {self._telefono}"
-    import datetime
 from servicios import Servicio
 from excepciones import ReservaInvalidaError
 
