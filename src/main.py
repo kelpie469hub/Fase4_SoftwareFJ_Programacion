@@ -1,5 +1,6 @@
 # Archivo principal: Simulación del Sistema Integral Software FJ
-from entidades import Cliente, Reserva
+from entidades import Cliente
+from reservas import Reserva
 from servicios import ReservaSala, AlquilerEquipo, AsesoriaEspecializada
 from excepciones import DatoInvalidoError, ReservaInvalidaError, SoftwareFJError
 from logger import registrar_evento, registrar_error
