@@ -99,10 +99,3 @@ class Reserva(EntidadBase):
             f"  -> Servicio: {self._servicio.describir_servicio()}\n"
             f"  -> Duración: {self._duracion_horas} horas"
         )
-    def obtener_detalles(self):
-        return (
-            f"Reserva [{self._id_entidad}] - Estado: {self._estado}\n"
-            f"  -> {self._cliente.obtener_detalles()}\n"
-            f"  -> Servicio: {self._servicio.describir_servicio()}\n"
-            f"  -> Duración: {self._duracion_horas} horas"
-        )
